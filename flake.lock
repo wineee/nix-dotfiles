@@ -42,11 +42,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1788239355,
-        "narHash": "sha256-2JSwgcbGGru9AxKpGlGNVF4/FJ9gX3K+CNt2jvKh84E=",
+        "lastModified": 1789634578,
+        "narHash": "sha256-CuGncwv+cIfYdprhWIWI13n2IjKWR4kaQeRomQdtt+k=",
         "ref": "refs/heads/main",
-        "rev": "7302422f8f4b71a2cd76fb6f1e2018436067e37f",
-        "revCount": 396,
+        "rev": "c4b4396b344ad1c3dbb4a2fccdc72bbd4d97c590",
+        "revCount": 701,
         "type": "git",
         "url": "ssh://git@github.com/Moraxyc/deepseek-harness.nix.git"
       },
@@ -79,11 +79,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787559586,
-        "narHash": "sha256-onL0VLf9vPllmT0H/OlURIU5r5t5WIEl7t4tVNKT0Nw=",
+        "lastModified": 1788450739,
+        "narHash": "sha256-glZLQlzIn1fXH6PazR2iUmTo7kzzyYSshrWhLS9TqCU=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "9d0d87172c374f89da73c1cfe6d81ae62feac1f1",
+        "rev": "31729ca8cbdb4fa927b34e5f4353e6a83f39e993",
         "type": "github"
       },
       "original": {
@@ -183,11 +183,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1788229478,
-        "narHash": "sha256-G0F2rFORVcFkEvVdE/qWQTnYekIc77YP5/vRF9nZlxU=",
+        "lastModified": 1789482455,
+        "narHash": "sha256-pD3qVlQ4mUCFoTWrYtxecpSitQMsgJvJIN0FUIDZoEU=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "1dc2d1f720ab17fc7981e087346bf54b26d284b1",
+        "rev": "efa3ccb4c3cc90d832eab232976379058fa75aa3",
         "type": "github"
       },
       "original": {

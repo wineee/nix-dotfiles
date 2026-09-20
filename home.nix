@@ -82,6 +82,10 @@ in
       go
       bun
       goreleaser
+      dotnet-sdk_10
+      dotnet-runtime_10
+      android-tools
+
 
       #debian-devscripts
       kiro
