@@ -91,11 +91,11 @@ in
       kiro
       #code-cursor
       codex
-      #claude-code
       opencode
+      gemini-cli
       pi-coding-agent
-      (inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.omp)
-      (inputs.deepseek-harness.packages.${pkgs.stdenv.hostPlatform.system}.default)
+      #(inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.omp)
+      #(inputs.deepseek-harness.packages.${pkgs.stdenv.hostPlatform.system}.default)
       
       # nix
       nix-index
