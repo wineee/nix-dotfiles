@@ -1,0 +1,7 @@
+Don't use public dir
+Run Deepin-WXWork 5.0.10.6015deepin1 c:/Program Files (x86)/WXWork/WXWork.exe
+Personalization is not active QWidgetWindow(0x6232c3e029e0, name="QMainWindowClassWindow")
+set info:  "启动" "1789969947"
+Personalization is not active QWidgetWindow(0x6232c3e867d0, name="QMenuClassWindow")
+Received close event. quit by /opt/deepinwine/tools/quit.sh
+quit for com.qq.weixin.work.deepin

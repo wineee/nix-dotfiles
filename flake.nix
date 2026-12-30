@@ -3,10 +3,6 @@
 
   inputs = {
     nixpkgs.url = "nixpkgs/nixpkgs-unstable";
-    llm-agents = {
-      url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -24,10 +20,6 @@
       url = "github:wineee/nur-packages";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    deepseek-harness = {
-      url = "git+ssh://git@github.com/Moraxyc/deepseek-harness.nix.git";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
@@ -39,11 +31,19 @@
       system-manager,
       nix-system-graphics,
       rew,
-      deepseek-harness,
       ...
     }@inputs:
     let
       username = let u = builtins.getEnv "USER"; in if u == "" then "rewine" else u;
+      # 家目录按实际环境推导（本 flake 已用 --impure，getEnv 可用）。
+      # 不能假设它等于 /home/$USER：这台 UOS 上 passwd 里 ut004971 的家目录是
+      # /home/ut004971@uos，用 /home/$USER 会导致 home-manager 激活时的
+      # sanity check（checkPathEq HOME）直接把 switch 中断。
+      homeDirectory =
+        let
+          h = builtins.getEnv "HOME";
+        in
+        if h == "" then "/home/${username}" else h;
     in
 
     flake-utils.lib.eachDefaultSystemPassThrough (system:
@@ -57,7 +57,7 @@
         homeConfigurations.${username} = home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
           modules = [ ./home.nix ];
-          extraSpecialArgs = { inherit inputs username system; };
+          extraSpecialArgs = { inherit inputs username homeDirectory system; };
         };
 
         apps.${system} = {

@@ -3,6 +3,7 @@
   config,
   pkgs,
   username,
+  homeDirectory,
   ...
 }:
 
@@ -31,7 +32,7 @@ let
 in
 {
   home.username = username;
-  home.homeDirectory = "/home/${username}";
+  home.homeDirectory = homeDirectory;
 
   home.packages =
     with pkgs;
@@ -79,24 +80,20 @@ in
       neocmakelsp
       hugo
       rustup
-      go
+      #go
       bun
-      goreleaser
-      dotnet-sdk_10
-      dotnet-runtime_10
-      android-tools
+      #dotnet-sdk_10
+      #dotnet-runtime_10
+      #android-tools
 
 
       #debian-devscripts
-      kiro
+      #kiro
       #code-cursor
-      codex
+      #codex
       opencode
-      gemini-cli
       pi-coding-agent
-      #(inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.omp)
-      #(inputs.deepseek-harness.packages.${pkgs.stdenv.hostPlatform.system}.default)
-      
+
       # nix
       nix-index
       nix-update
@@ -109,20 +106,19 @@ in
       (inputs.system-manager.packages.${system}.default)
 
       telegram-desktop
-      #dms-shell
-      ghostty
-      contour
       pineapple-pictures
       vlc
       fractal
 
       labwc
-      kdePackages.kwin
+      #kdePackages.kwin
     ]
     ++ (wrapQtApps
       (with pkgs; [
         kdePackages.konsole
         kdePackages.kate
+        kdePackages.krfb
+        kdePackages.krdc
       ])
       (makeQtPluginPathArgs (with pkgs; [
         kdePackages.breeze
